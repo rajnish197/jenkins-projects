@@ -38,10 +38,10 @@ pipeline {
 
     post {
         success {
-            echo "Pipeline for ${APP_NAME} version ${VERSION} completed at $(date)"
+            echo "Pipeline completed successfully"
         }
         failure {
-            echo "Pipeline for ${APP_NAME} version ${VERSION} failed at $(date)"
+            echo "Pipeline failed"
         }
     }
 }
