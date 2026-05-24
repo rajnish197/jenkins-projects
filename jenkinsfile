@@ -1,0 +1,47 @@
+pipeline {
+    agent any
+
+    environment {
+        APP_NAME = 'rajnish-app'
+        VERSION = '1.0.0'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo "Checking out code for ${APP_NAME} version ${VERSION}"
+                // Add checkout commands here
+            }
+        }
+        stage('Build') {
+            steps {
+                echo "Building ${APP_NAME} version ${VERSION}"
+                sh 'echo "Build completed at $(date)"'
+                // Add build commands here
+            }
+        }
+        stage('Test') {
+            steps {
+                echo "running tests for ${APP_NAME} version ${VERSION}"
+                sh 'echo "All tests passed at $(date)"'
+                // Add test commands here
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo "Deploying ${APP_NAME} version ${VERSION}"
+                sh 'echo "Deployment completed at $(date)"'
+                // Add deploy commands here
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "Pipeline for ${APP_NAME} version ${VERSION} completed at $(date)"
+        }
+        failure {
+            echo "Pipeline for ${APP_NAME} version ${VERSION} failed at $(date)"
+        }
+    }
+}
